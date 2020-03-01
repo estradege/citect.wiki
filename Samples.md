@@ -1,7 +1,9 @@
-# 1) Read and Write tags
-`using (var ctApi = new CtApi())
+### 1) Read and Write tags
+```c#
+using (var ctApi = new CtApi())
 {
-  ctApi.Open();
-  ctApi.TagWrite("MyTagName", "MyTagValue");
-  var myTag = ctApi.TagRead("MyTagName");
-}`
+     ctApi.Open();
+     ctApi.TagWrite("MyTagName", "MyTagValue");
+     var myTag = ctApi.TagRead("MyTagName");
+}
+```
