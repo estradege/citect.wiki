@@ -1,8 +1,7 @@
 ### 1) Read and Write tags
 ```c#
-using (var ctApi = new CtApi())
+using (var ctApi = new CtApi(true))
 {
-     ctApi.Open();
      ctApi.TagWrite("MyTagName", "MyTagValueAsString");
      var myTag = ctApi.TagRead("MyTagName");
 }
@@ -10,18 +9,16 @@ using (var ctApi = new CtApi())
 
 ### 2) Execute CiCode function
 ```c#
-using (var ctApi = new CtApi())
+using (var ctApi = new CtApi(true))
 {
-     ctApi.Open();
      var result = ctApi.Cicode("PageDisplay(Alarm)");
 }
 ```
 
 ### 3) Get database objects
 ```c#
-using (var ctApi = new CtApi())
+using (var ctApi = new CtApi(true))
 {
-     ctApi.Open();
      var alarms = ctApi.Find("Alarm", "TAG=BP12*", "", "TAG", "NAME", "DESC");
      foreach (var alarm in alarms)
           Console.WriteLine($"TAG={alarm["TAG"]}, NAME={alarm["NAME"]}, DESC={alarm["DESC"]}");
@@ -30,9 +27,8 @@ using (var ctApi = new CtApi())
 
 ### 4) Get trend data
 ```c#
-using (var ctApi = new CtApi())
+using (var ctApi = new CtApi(true))
 {
-     ctApi.Open();
      var trends = ctApi.TrnQuery(
        starttime: DateTime.Now.AddHours(-1),
        endtime: DateTime.Now,
