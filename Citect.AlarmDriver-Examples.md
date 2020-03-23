@@ -19,9 +19,9 @@ Both AlarmDbConnection and AlarmDbService can be used with DI. Add the following
 ```json
 "Citect": {
     "AlarmDbConnection": {
-      "Server": "YourCitectAlarmServerName",
-      "Ip": "YourCitectAlarmServerIpOrHostName",
-      "Port":  YourCitectAlarmServerPort
+      "Server": "AlarmServer1",
+      "Ip": "127.0.0.1",
+      "Port":  5482
     }
   }
 ```
