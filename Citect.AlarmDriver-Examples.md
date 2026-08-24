@@ -14,7 +14,7 @@ var lastAlarms = await service.GetLastAlarmsAsync();
 var events = await service.GetEventJournalAsync(DateTime.Now.AddDays(-1), DateTime.Now);
 ```
 
-### 2) Dependency injection
+### 3) Dependency injection
 Both AlarmDbConnection and AlarmDbService can be used with DI. Add the following configuration to your appsettings.json :
 ```json
 "Citect": {
